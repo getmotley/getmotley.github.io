@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motley — small, honest tools for people who sell things</title>
+<meta name="description" content="Motley is a small independent studio making free, no-signup tools for online sellers: fee and profit calculators for Etsy, eBay and more. Each does one job well and never asks for your email.">
+<link rel="canonical" href="https://getmotley.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://getmotley.github.io/">
+<meta property="og:title" content="Motley — small, honest tools for people who sell things">
+<meta property="og:description" content="Free, no-signup fee and profit calculators for online sellers. One job each, no tracking, no email wall.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#c0562b">
+<style>
+  :root{
+    --paper:#faf7f0; --ink:#1b1a17; --muted:#6d685e; --faint:#98928660;
+    --line:#e6e0d4; --terra:#bf5730; --terra-ink:#984325; --card:#fffdf8;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font:17px/1.6 "Charter","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .sans{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--terra-ink);text-underline-offset:2px;text-decoration-thickness:1px}
+  .sheet{max-width:660px;margin:0 auto;padding:0 22px}
+
+  /* masthead */
+  header{padding:56px 0 4px}
+  .mark{display:flex;align-items:center;gap:16px}
+  .mark svg{flex:none;display:block}
+  .word{font-size:44px;line-height:1;letter-spacing:-.02em;font-weight:600;margin:0}
+  .tag{font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:20px 0 0}
+  .rule{height:1px;background:var(--line);border:0;margin:22px 0}
+  .rule.thick{height:2px;background:var(--ink)}
+
+  .lede{font-size:22px;line-height:1.42;margin:14px 0 6px;letter-spacing:-.01em}
+  .lede b{font-weight:600}
+  .note{color:var(--muted);font-size:16px}
+
+  section{margin:44px 0}
+  h2{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+     font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+     font-weight:600;margin:0 0 6px}
+
+  /* the catalogue */
+  ol.tools{list-style:none;margin:0;padding:0}
+  ol.tools li{border-top:1px solid var(--line)}
+  ol.tools li:last-child{border-bottom:1px solid var(--line)}
+  ol.tools a.row{
+    display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:baseline;
+    padding:18px 4px;text-decoration:none;color:inherit;
+  }
+  ol.tools a.row:hover{background:var(--card)}
+  .num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--terra);padding-top:3px}
+  .t-name{font-size:20px;font-weight:600;letter-spacing:-.01em}
+  .t-name .arrow{color:var(--terra);margin-left:8px;transition:margin .12s ease}
+  ol.tools a.row:hover .arrow{margin-left:12px}
+  .t-desc{font-size:15px;color:var(--muted);margin-top:3px;line-height:1.45}
+  .soon{color:var(--faint);font-size:13px;font-family:-apple-system,sans-serif;letter-spacing:.04em;white-space:nowrap}
+
+  .why p{margin:.5em 0}
+  .why .big{font-size:19px;line-height:1.5}
+
+  footer{margin:56px 0 72px;padding-top:20px;border-top:1px solid var(--line);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:13px;color:var(--muted)}
+  footer b{color:var(--ink);font-weight:600}
+
+  @media(max-width:520px){
+    .word{font-size:36px}
+    .lede{font-size:20px}
+    ol.tools a.row{grid-template-columns:auto 1fr;row-gap:2px}
+    .soon{grid-column:2;justify-self:start;margin-top:2px}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header>
+    <div class="mark">
+      <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" fill="#1b1a17"/>
+        <rect x="26" y="4" width="16" height="16" rx="2.5" transform="rotate(45 34 12)" fill="#bf5730"/>
+        <path d="M4 42 L12 26 L20 42 Z" fill="#bf5730"/>
+        <rect x="26" y="26" width="16" height="16" rx="4" fill="#1b1a17"/>
+      </svg>
+      <h1 class="word">Motley</h1>
+    </div>
+    <p class="tag">Small tools for people who sell things</p>
+    <hr class="rule thick">
+  </header>
+
+  <p class="lede">Free calculators and utilities that do <b>one job well</b> and then get out of your way. No account, no tracking, no email wall.</p>
+  <p class="note">We are a small studio that thinks most software asks for too much. So we make the opposite: a single page, a clear answer, and nothing that follows you home.</p>
+
+  <section>
+    <h2>The tools</h2>
+    <ol class="tools">
+      <li><a class="row" href="https://getmotley.github.io/etsy-fee-calculator/">
+        <span class="num">01</span>
+        <span>
+          <span class="t-name">Etsy Fee &amp; Profit Calculator<span class="arrow">&rarr;</span></span>
+          <span class="t-desc">Punch in a sale and see Etsy's listing, transaction, payment and offsite-ad fees, and exactly what you keep. Updated for 2026.</span>
+        </span>
+        <span></span>
+      </a></li>
+      <li><a class="row" href="https://getmotley.github.io/ebay-fee-calculator/">
+        <span class="num">02</span>
+        <span>
+          <span class="t-name">eBay Fee Calculator<span class="arrow">&rarr;</span></span>
+          <span class="t-desc">Final value fee plus the per-order charge, with an adjustable category rate, and your real net profit and margin.</span>
+        </span>
+        <span></span>
+      </a></li>
+      <li><a class="row" href="#" style="cursor:default;pointer-events:none">
+        <span class="num">03</span>
+        <span>
+          <span class="t-name" style="color:var(--muted)">PayPal Fee Calculator</span>
+          <span class="t-desc">Domestic and cross-border rates, worked out to the cent.</span>
+        </span>
+        <span class="soon">on the bench</span>
+      </a></li>
+    </ol>
+  </section>
+
+  <section class="why">
+    <h2>Why these exist</h2>
+    <p class="big">A $25 sale should not need a spreadsheet and a login to understand. Sellers lose real money to fees they never quite added up, so we add them up, for free, in the open.</p>
+    <p class="note">Everything here runs in your browser. Your numbers never leave your device, there is nothing to sign up for, and there is no paid tier waiting behind a button. If a tool saves you a few minutes and does not try to sell you anything, it is doing its job. We add more as we build them.</p>
+  </section>
+
+  <footer>
+    <p><b>Motley</b> &middot; an independent studio making free tools for sellers. No accounts, no tracking, no catch. Estimates are for guidance, not financial advice, and the tools are not affiliated with any marketplace.</p>
+  </footer>
+
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {"@type":"Organization","name":"Motley","url":"https://getmotley.github.io/","description":"An independent studio making free, no-signup tools for online sellers."},
+    {"@type":"WebSite","name":"Motley","url":"https://getmotley.github.io/"}
+  ]
+}
+</script>
+</body>
+</html>
