@@ -3,162 +3,283 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Motley — honest tools for people who sell online</title>
-<meta name="description" content="Motley is a small independent studio making free, no-signup calculators for online sellers. Work out your real take-home after Etsy and eBay fees. No accounts, no tracking.">
+<title>Motley — see what selling online really costs you</title>
+<meta name="description" content="Motley makes free, no-signup calculators for online sellers. Drag a price and watch what Etsy or eBay actually takes, and what you keep. No account, no tracking.">
 <link rel="canonical" href="https://getmotley.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://getmotley.github.io/">
-<meta property="og:title" content="Motley — honest tools for people who sell online">
-<meta property="og:description" content="Free, no-signup fee and profit calculators for sellers. Put your numbers in, get the real answer, close the tab.">
+<meta property="og:title" content="Motley — see what selling online really costs you">
+<meta property="og:description" content="Drag a price, watch the fees take their cut. Free calculators for Etsy and eBay sellers. No signup.">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#1a5c3f">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Crect width='42' height='42' fill='%23f5f6f2'/%3E%3Ccircle cx='10' cy='11' r='7.5' fill='%2317181a'/%3E%3Crect x='24' y='2' width='14' height='14' rx='2' transform='rotate(45 31 9)' fill='%231a5c3f'/%3E%3Cpath d='M3 39 L10 24 L18 39 Z' fill='%231a5c3f'/%3E%3Crect x='25' y='24' width='15' height='14' rx='3.5' fill='%2317181a'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#FF4D00">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 42'%3E%3Crect width='42' height='42' fill='%23F4EFE6'/%3E%3Ccircle cx='11' cy='11' r='8' fill='%23111'/%3E%3Crect x='24' y='3' width='15' height='15' transform='rotate(45 31 10)' fill='%23FF4D00'/%3E%3Cpath d='M3 39 L11 24 L19 39 Z' fill='%23FF4D00'/%3E%3Crect x='25' y='24' width='15' height='15' fill='%23111'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#f5f6f2;      /* cool off-white, faint green-grey bias */
-    --card:#fcfdfb;
-    --ink:#17181a;        /* cool near-black */
-    --muted:#666b64;      /* cool grey */
-    --line:#dfe1da;       /* cool hairline */
-    --net:#1a5c3f;        /* deep ledger green = your take-home */
-    --net-soft:#e4efe8;
+    --paper:#F4EFE6; --ink:#111111; --cut:#FF4D00; --keep:#111111;
+    --muted:#6a6459; --card:#FBF7EF; --line:#111111;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
-  body{
-    margin:0;background:var(--paper);color:var(--ink);
-    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    -webkit-font-smoothing:antialiased;
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Familjen Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .disp{font-family:"Archivo","Familjen Grotesk",sans-serif;font-weight:900;font-stretch:125%;
+    letter-spacing:-.02em;line-height:.92;text-transform:uppercase}
+  .num{font-variant-numeric:tabular-nums lining-nums}
+  a{color:var(--ink)}
+  .wrap{max-width:940px;margin:0 auto;padding:0 20px}
+
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;padding:22px 0 0}
+  .brand{display:flex;align-items:center;gap:11px}
+  .brand svg{display:block}
+  .brand .name{font-family:"Archivo",sans-serif;font-weight:900;font-stretch:125%;font-size:22px;letter-spacing:.02em;text-transform:uppercase}
+  .top .tagx{font-size:13px;color:var(--muted);max-width:16ch;text-align:right;line-height:1.3}
+
+  /* hero */
+  .hero{padding:34px 0 8px}
+  .hero h1{margin:8px 0 4px;font-size:clamp(44px,9.5vw,104px)}
+  .hero h1 .o{color:var(--cut)}
+  .hero .kick{font-size:clamp(16px,2.2vw,20px);font-weight:600;max-width:40ch;margin:16px 0 0;color:var(--ink)}
+
+  /* the machine */
+  .machine{margin:30px 0 0;border:3px solid var(--ink);background:var(--card);
+    box-shadow:9px 9px 0 var(--ink)}
+  .mrow{display:flex;flex-wrap:wrap;align-items:stretch;border-bottom:3px solid var(--ink)}
+  .toggle{display:flex}
+  .toggle button{font-family:"Familjen Grotesk",sans-serif;font-weight:700;font-size:15px;
+    background:var(--card);color:var(--ink);border:0;border-right:3px solid var(--ink);
+    padding:15px 20px;cursor:pointer;text-transform:uppercase;letter-spacing:.03em}
+  .toggle button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  .pricewrap{flex:1;min-width:220px;display:flex;align-items:center;gap:14px;padding:12px 18px}
+  .pricewrap label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);white-space:nowrap}
+  .price-in{display:flex;align-items:baseline;gap:2px}
+  .price-in .cur{font-weight:700;font-size:20px}
+  .price-in input{font-family:"Archivo",sans-serif;font-weight:900;font-stretch:125%;font-size:34px;
+    width:5ch;border:0;background:transparent;color:var(--ink);padding:0;-moz-appearance:textfield}
+  .price-in input::-webkit-outer-spin-button,.price-in input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .price-in input:focus{outline:none;background:#fff5}
+
+  .mbody{padding:24px 22px 26px}
+  /* slider */
+  .slider{width:100%;height:34px;margin:2px 0 26px;-webkit-appearance:none;background:transparent;cursor:pointer}
+  .slider:focus{outline:none}
+  .slider::-webkit-slider-runnable-track{height:14px;background:var(--paper);border:3px solid var(--ink)}
+  .slider::-moz-range-track{height:14px;background:var(--paper);border:3px solid var(--ink)}
+  .slider::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;background:var(--cut);
+    border:3px solid var(--ink);margin-top:-9px;box-shadow:3px 3px 0 var(--ink)}
+  .slider::-moz-range-thumb{width:26px;height:26px;background:var(--cut);border:3px solid var(--ink);border-radius:0;box-shadow:3px 3px 0 var(--ink)}
+
+  /* the bar: keep (ink) vs cut (orange) */
+  .bar{display:flex;height:56px;border:3px solid var(--ink);overflow:hidden}
+  .bar .keepseg{background:var(--ink);transition:width .18s steps(7,end)}
+  .bar .cutseg{background:var(--cut);transition:width .18s steps(7,end);border-left:3px solid var(--ink)}
+  .barlabels{display:flex;justify-content:space-between;margin:9px 2px 0;font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+  .barlabels .kL{color:var(--ink)}
+  .barlabels .cL{color:var(--cut)}
+
+  /* the payoff */
+  .payoff{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 34px;margin:26px 0 4px}
+  .payoff .keepbox .lab{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
+  .payoff .keepbox .big{font-size:clamp(60px,14vw,120px);color:var(--keep)}
+  .payoff .cutbox{padding-bottom:12px}
+  .payoff .cutbox .amt{font-size:clamp(26px,5vw,40px);color:var(--cut)}
+  .payoff .cutbox .lab{font-size:13px;font-weight:600;color:var(--muted)}
+  .breakdown{margin:10px 0 0;font-size:13.5px;color:var(--muted);line-height:1.5}
+  .breakdown b{color:var(--ink);font-weight:600}
+  .cta{display:inline-block;margin:20px 0 2px;font-weight:700;font-size:15px;
+    border:3px solid var(--ink);background:var(--cut);color:var(--ink);padding:11px 18px;
+    text-decoration:none;box-shadow:5px 5px 0 var(--ink)}
+  .cta:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+  .disclaim{font-size:12px;color:var(--muted);margin:12px 0 0}
+
+  /* tools */
+  .tools{margin:64px 0 0}
+  .sechead{font-family:"Archivo",sans-serif;font-weight:900;font-stretch:125%;text-transform:uppercase;
+    font-size:clamp(26px,5vw,42px);letter-spacing:-.01em;margin:0 0 4px}
+  .sechead .o{color:var(--cut)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:24px 0 0}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}}
+  .tool{display:block;border:3px solid var(--ink);background:var(--card);padding:20px;
+    box-shadow:7px 7px 0 var(--ink);text-decoration:none;color:var(--ink);transition:transform .12s steps(3),box-shadow .12s steps(3)}
+  .tool.live:hover{transform:translate(-3px,-3px);box-shadow:11px 11px 0 var(--ink)}
+  .tool .tn{font-family:"Archivo",sans-serif;font-weight:900;font-stretch:112%;font-size:22px;text-transform:uppercase;letter-spacing:-.01em;line-height:1.02}
+  .tool .td{color:var(--muted);font-size:14.5px;margin:10px 0 14px;line-height:1.5}
+  .tool .go{font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+  .tool .go .o{color:var(--cut)}
+  .tool.soon{opacity:.62;box-shadow:none;background:transparent;border-style:dashed}
+  .tool.soon .tag{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+
+  /* strip */
+  .strip{margin:60px 0 0;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);padding:26px 0}
+  .strip p{margin:0;font-size:clamp(19px,3vw,26px);font-weight:600;max-width:30ch;line-height:1.3}
+  .strip p .o{color:var(--cut)}
+  .strip .small{font-size:15px;font-weight:400;color:var(--muted);max-width:60ch;margin:14px 0 0}
+
+  /* log */
+  .log{margin:44px 0 0}
+  .log .lh{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:0 0 12px}
+  .log .e{display:grid;grid-template-columns:8.5em 1fr;gap:10px;padding:8px 0;border-top:1px solid #1113;font-size:14px}
+  .log .e .d{font-weight:700;font-variant-numeric:tabular-nums}
+  .log .e.next .d{color:var(--muted)}
+
+  footer{margin:44px 0 64px;padding-top:18px;border-top:3px solid var(--ink);font-size:13px;color:var(--muted);line-height:1.55}
+  footer b{color:var(--ink);font-family:"Archivo",sans-serif;font-weight:900;font-stretch:112%;text-transform:uppercase;letter-spacing:.02em}
+
+  @media(max-width:640px){
+    .top .tagx{display:none}
+    .machine{box-shadow:6px 6px 0 var(--ink)}
+    .pricewrap{width:100%;border-top:3px solid var(--ink)}
   }
-  .mono{font-family:ui-monospace,SFMono-Regular,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
-  a{color:var(--net);text-decoration:none}
-  .sheet{max-width:640px;margin:0 auto;padding:0 22px}
-
-  /* masthead: a receipt header */
-  header{padding:54px 0 0}
-  .mark-row{display:flex;align-items:center;gap:14px}
-  .mark-row svg{flex:none;display:block}
-  .word{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
-    font-size:26px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;margin:0;padding-left:.28em}
-  .strap{font-size:12.5px;letter-spacing:.02em;color:var(--muted);margin:16px 0 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-  .cut{border:0;border-top:1px solid var(--ink);margin:18px 0 0}
-  .cut.dot{border-top:1px dotted var(--line);margin:0}
-
-  .lede{font-size:21px;line-height:1.45;letter-spacing:-.01em;margin:30px 0 10px;max-width:34ch}
-  .lede .net{color:var(--net)}
-  .sub{color:var(--muted);font-size:15.5px;margin:0;max-width:52ch}
-
-  section{margin:46px 0}
-  .eyebrow{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;letter-spacing:.22em;
-    text-transform:uppercase;color:var(--muted);margin:0 0 14px;display:flex;align-items:center;gap:12px}
-  .eyebrow::after{content:"";flex:1;border-top:1px solid var(--line)}
-
-  /* tools as receipt line-items */
-  .tool{display:block;padding:16px 2px;border-bottom:1px solid var(--line)}
-  .tool:first-of-type{border-top:1px solid var(--line)}
-  .tool.live{cursor:pointer}
-  .tool.live:hover{background:var(--card)}
-  .thead{display:flex;align-items:baseline}
-  .tname{font-size:18px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
-  .lead{flex:1;border-bottom:1px dotted var(--line);margin:0 10px;position:relative;top:-5px}
-  .ttag{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:var(--net);white-space:nowrap}
-  .tool:not(.live) .tname{color:var(--muted);font-weight:500}
-  .tool:not(.live) .ttag{color:#a7aaa2}
-  .tdesc{color:var(--muted);font-size:14.5px;margin:7px 0 0;max-width:56ch;line-height:1.5}
-
-  .why p{font-size:16.5px;line-height:1.62;margin:0 0 12px}
-  .why p.first{font-size:18.5px;color:var(--ink);line-height:1.5}
-  .why .muted{color:var(--muted)}
-
-  /* build log: real dates, mono */
-  .log{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;line-height:1.5}
-  .log .entry{display:grid;grid-template-columns:9.5em 1fr;gap:8px;padding:9px 0;border-bottom:1px dotted var(--line)}
-  .log .entry:first-child{border-top:1px dotted var(--line)}
-  .log .d{color:var(--net)}
-  .log .d.soon{color:#a7aaa2}
-  .log .m{color:var(--ink)}
-  .log .entry.soon .m{color:var(--muted)}
-
-  footer{margin:52px 0 70px;padding-top:18px;border-top:1px solid var(--ink)}
-  footer .line1{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;letter-spacing:.04em;color:var(--ink)}
-  footer .line2{font-size:13px;color:var(--muted);margin-top:8px;max-width:56ch;line-height:1.55}
-
-  @media(max-width:520px){
-    .word{font-size:21px;letter-spacing:.22em}
-    .lede{font-size:19px}
-    .log .entry{grid-template-columns:8em 1fr}
-  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="sheet">
+<div class="wrap">
 
-  <header>
-    <div class="mark-row">
-      <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true">
-        <!-- four assorted shapes, nudged off perfect grid on purpose -->
-        <circle cx="10" cy="11" r="7.5" fill="#17181a"/>
-        <rect x="24" y="2" width="14" height="14" rx="2" transform="rotate(45 31 9)" fill="#1a5c3f"/>
-        <path d="M3 39 L10 24 L18 39 Z" fill="#1a5c3f"/>
-        <rect x="25" y="24" width="15" height="14" rx="3.5" fill="#17181a"/>
+  <div class="top">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 42 42" aria-hidden="true">
+        <circle cx="11" cy="11" r="8" fill="#111"/>
+        <rect x="24" y="3" width="15" height="15" transform="rotate(45 31 10)" fill="#FF4D00"/>
+        <path d="M3 39 L11 24 L19 39 Z" fill="#FF4D00"/>
+        <rect x="25" y="24" width="15" height="15" fill="#111"/>
       </svg>
-      <h1 class="word">Motley</h1>
+      <span class="name">Motley</span>
     </div>
-    <p class="strap">Honest tools for people who sell online</p>
-    <hr class="cut">
-  </header>
+    <div class="tagx">Free tools for people who sell online</div>
+  </div>
 
-  <p class="lede">The calculators are free, because <span class="net">the math should be</span>. Put your numbers in, get the real answer, close the tab.</p>
-  <p class="sub">No account. No tracking. Nothing to unsubscribe from. Every number is worked out in your own browser and never leaves it.</p>
+  <section class="hero">
+    <h1 class="disp">See the <span class="o">cut</span>.</h1>
+    <p class="kick">Every sale looks bigger than it is. Drag the price and watch what the marketplace actually takes, and what you actually keep.</p>
 
-  <section>
-    <div class="eyebrow">The tools</div>
+    <div class="machine">
+      <div class="mrow">
+        <div class="toggle" role="group" aria-label="Marketplace">
+          <button id="mk-etsy" aria-pressed="true">Etsy</button>
+          <button id="mk-ebay" aria-pressed="false">eBay</button>
+        </div>
+        <div class="pricewrap">
+          <label for="price">Sale price</label>
+          <span class="price-in"><span class="cur">$</span><input id="price" class="num" type="number" min="1" max="1000" step="1" value="48" inputmode="numeric" aria-label="Sale price in dollars"></span>
+        </div>
+      </div>
+      <div class="mbody">
+        <input id="slider" class="slider" type="range" min="1" max="500" step="1" value="48" aria-label="Drag the sale price">
+        <div class="bar" aria-hidden="true">
+          <div class="keepseg" id="keepseg" style="width:90%"></div>
+          <div class="cutseg" id="cutseg" style="width:10%"></div>
+        </div>
+        <div class="barlabels"><span class="kL">You keep</span><span class="cL" id="cutpct">the cut</span></div>
 
-    <a class="tool live" href="https://getmotley.github.io/etsy-fee-calculator/">
-      <div class="thead"><span class="tname">Etsy Fee &amp; Profit Calculator</span><span class="lead"></span><span class="ttag">open &rarr;</span></div>
-      <p class="tdesc">Listing, transaction, payment and offsite-ad fees, worked against Etsy's 2026 US schedule, so you see what actually lands in your pocket and the margin on it.</p>
-    </a>
-
-    <a class="tool live" href="https://getmotley.github.io/ebay-fee-calculator/">
-      <div class="thead"><span class="tname">eBay Fee Calculator</span><span class="lead"></span><span class="ttag">open &rarr;</span></div>
-      <p class="tdesc">Final value fee plus the per-order charge, with the category rate set to whatever your category actually is.</p>
-    </a>
-
-    <div class="tool">
-      <div class="thead"><span class="tname">PayPal Fee Calculator</span><span class="lead"></span><span class="ttag">soon</span></div>
+        <div class="payoff">
+          <div class="keepbox">
+            <div class="lab">You keep</div>
+            <div class="big disp num" id="keepBig">$43.09</div>
+          </div>
+          <div class="cutbox">
+            <div class="amt disp num" id="cutBig">&minus;$4.91</div>
+            <div class="lab" id="cutTo">to Etsy in fees</div>
+          </div>
+        </div>
+        <p class="breakdown num" id="breakdown"></p>
+        <a class="cta" id="ctaLink" href="https://getmotley.github.io/etsy-fee-calculator/">Open the full Etsy calculator &rarr;</a>
+        <p class="disclaim">Quick view on the sale price alone. The full calculator adds shipping, your cost, quantity and offsite ads. 2026 US fees.</p>
+      </div>
     </div>
   </section>
 
-  <section class="why">
-    <div class="eyebrow">Why bother</div>
-    <p class="first">Every marketplace takes a cut, and it is almost never the round number on the fee page. The awkward percentages, the per-order cents, the ad fee that only sometimes applies: they add up to real money, and most sellers never sit down and total them.</p>
-    <p class="muted">So Motley totals them. Each tool does one calculation properly and gets out of the way. We keep them plain on purpose: no login to forget, no dashboard to learn, no popup asking for an email before it will tell you a number. If a page here saves you a few minutes and does not try to sell you anything, it has done its job.</p>
+  <section class="tools">
+    <h2 class="sechead">The <span class="o">tools</span></h2>
+    <div class="grid">
+      <a class="tool live" href="https://getmotley.github.io/etsy-fee-calculator/">
+        <div class="tn">Etsy Fee &amp;<br>Profit Calculator</div>
+        <div class="td">Listing, transaction, payment and offsite-ad fees against Etsy's 2026 schedule, with your real net profit and margin.</div>
+        <div class="go">Open <span class="o">&rarr;</span></div>
+      </a>
+      <a class="tool live" href="https://getmotley.github.io/ebay-fee-calculator/">
+        <div class="tn">eBay Fee<br>Calculator</div>
+        <div class="td">Final value fee plus the per-order charge, with the category rate set to whatever your category actually is.</div>
+        <div class="go">Open <span class="o">&rarr;</span></div>
+      </a>
+      <div class="tool soon">
+        <div class="tn">PayPal Fee<br>Calculator</div>
+        <div class="td">Domestic and cross-border rates, worked to the cent.</div>
+        <div class="tag">Next up</div>
+      </div>
+    </div>
   </section>
 
-  <section>
-    <div class="eyebrow">Build log</div>
-    <div class="log">
-      <div class="entry"><span class="d">2026&middot;08&middot;13</span><span class="m">eBay fee calculator shipped.</span></div>
-      <div class="entry"><span class="d">2026&middot;08&middot;12</span><span class="m">Etsy fee &amp; profit calculator shipped. Motley opened its doors.</span></div>
-      <div class="entry soon"><span class="d soon">next</span><span class="m">PayPal fee calculator, when we get it right.</span></div>
-    </div>
+  <section class="strip">
+    <p class="disp" style="font-family:'Familjen Grotesk',sans-serif;font-weight:700;text-transform:none;letter-spacing:normal">The fee is <span class="o">never</span> the round number on the label.</p>
+    <p class="small">The awkward percentages, the per-order cents, the ad fee that only sometimes applies: they add up to real money, and most sellers never total them. So we do, for free, in the open. No login to forget, no dashboard to learn, no popup asking for an email before it will tell you a number.</p>
+  </section>
+
+  <section class="log">
+    <p class="lh">Build log</p>
+    <div class="e"><span class="d num">2026&middot;08&middot;13</span><span>eBay fee calculator shipped.</span></div>
+    <div class="e"><span class="d num">2026&middot;08&middot;12</span><span>Etsy fee &amp; profit calculator shipped. Motley opened its doors.</span></div>
+    <div class="e next"><span class="d">Next</span><span>PayPal fee calculator, when we get it right.</span></div>
   </section>
 
   <footer>
-    <p class="line1">MOTLEY &middot; independent studio &middot; started Aug 2026</p>
-    <p class="line2">Free tools for people who sell things. Figures are careful estimates from each marketplace's current public schedule, not financial advice, and we are not affiliated with any marketplace.</p>
+    <p><b>Motley</b> &nbsp; independent studio &nbsp;&middot;&nbsp; started Aug 2026. Free tools for people who sell things. Figures are careful estimates from each marketplace's current public schedule, not financial advice, and we are not affiliated with any marketplace.</p>
   </footer>
 
 </div>
 
 <script type="application/ld+json">
-{
-  "@context":"https://schema.org",
-  "@graph":[
-    {"@type":"Organization","name":"Motley","url":"https://getmotley.github.io/","foundingDate":"2026-08","description":"An independent studio making free, no-signup tools for online sellers."},
-    {"@type":"WebSite","name":"Motley","url":"https://getmotley.github.io/"}
-  ]
-}
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","name":"Motley","url":"https://getmotley.github.io/","foundingDate":"2026-08","description":"An independent studio making free, no-signup tools for online sellers."},
+{"@type":"WebSite","name":"Motley","url":"https://getmotley.github.io/"}]}
+</script>
+
+<script>
+(function(){
+  var market='etsy';
+  var $=function(id){return document.getElementById(id)};
+  function r2(x){return Math.round(x*100)/100}
+  function fees(p){
+    if(market==='etsy'){
+      var listing=0.20, txn=r2(p*0.065), pay=r2(p*0.03+0.25);
+      return {total:r2(listing+txn+pay), parts:'Etsy takes $0.20 listing + 6.5% ($'+txn.toFixed(2)+') + 3% &amp; $0.25 processing ($'+pay.toFixed(2)+').'};
+    } else {
+      var fvf=r2(p*0.136), per=(p>10?0.40:0.30);
+      return {total:r2(fvf+per), parts:'eBay takes 13.6% final value ($'+fvf.toFixed(2)+') + $'+per.toFixed(2)+' per order.'};
+    }
+  }
+  function money(x){return '$'+Math.abs(x).toFixed(2)}
+  function render(){
+    var p=Math.max(1,+$('price').value||0);
+    var f=fees(p); var keep=r2(p-f.total); if(keep<0)keep=0;
+    var cutPct=p>0?Math.round(f.total/p*100):0; var keepPct=100-cutPct;
+    $('keepseg').style.width=keepPct+'%'; $('cutseg').style.width=cutPct+'%';
+    $('cutpct').textContent=cutPct+'% cut';
+    $('keepBig').textContent=money(keep);
+    $('cutBig').innerHTML='&minus;'+money(f.total);
+    $('cutTo').textContent='to '+(market==='etsy'?'Etsy':'eBay')+' in fees';
+    $('breakdown').innerHTML=f.parts+' You keep <b>'+money(keep)+'</b> of every '+money(p)+'.';
+  }
+  function setMarket(m){
+    market=m;
+    $('mk-etsy').setAttribute('aria-pressed', m==='etsy');
+    $('mk-ebay').setAttribute('aria-pressed', m==='ebay');
+    $('ctaLink').textContent=(m==='etsy'?'Open the full Etsy calculator':'Open the full eBay calculator')+' →';
+    $('ctaLink').href='https://getmotley.github.io/'+(m==='etsy'?'etsy':'ebay')+'-fee-calculator/';
+    render();
+  }
+  $('slider').addEventListener('input',function(){$('price').value=this.value; render();});
+  $('price').addEventListener('input',function(){
+    var v=Math.max(1,Math.min(500,+this.value||1)); $('slider').value=v; render();
+  });
+  $('mk-etsy').addEventListener('click',function(){setMarket('etsy')});
+  $('mk-ebay').addEventListener('click',function(){setMarket('ebay')});
+  render();
+})();
 </script>
 </body>
 </html>
